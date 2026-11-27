@@ -8,8 +8,9 @@ checklist, estimate the trip cost from prices you enter, and test yourself
 with a quiz. No account, no network requests: everything runs in the
 browser and your favorites stay on your device.
 
-> Factory run #466 - Built 2026-11-27 - Status: published to a private repo
-> (see Deployment). Pure static site - open `index.html` and it works.
+> Factory run #466 - Built 2026-11-27 - Status: PUBLISHED_AND_VERIFIED -
+> public repo, Pages live at https://fahad3235.github.io/bandarban-bd/ .
+> Pure static site - open `index.html` and it works.
 
 ## Features
 
@@ -96,9 +97,9 @@ quiz, export/erase, language toggle, overflow and console errors.
 
 ## Deployment
 
-GitHub Pages (static site): push the repo contents to `main` and enable
-Pages (main / root). The repo is private per the factory slot template, so
-Pages stays off until the repo is flipped public.
+GitHub Pages (static site): repo contents on `main`, Pages enabled
+(main / root). The repo is public and the site is live at
+https://fahad3235.github.io/bandarban-bd/ .
 
 ## Data sources & verification
 
@@ -132,5 +133,5 @@ Facts verified 2026-11-27 by web search against published sources:
 
 ## Status
 
-Complete MVP, tested (see `TEST_RESULTS.md`). Published to a private repo;
-flip public + enable Pages to go live.
+Complete MVP, tested (see `TEST_RESULTS.md`). Published to a public repo
+with Pages live.
