@@ -8,7 +8,7 @@ checklist, estimate the trip cost from prices you enter, and test yourself
 with a quiz. No account, no network requests: everything runs in the
 browser and your favorites stay on your device.
 
-> Factory run #465 - Built 2026-11-27 - Status: published to a private repo
+> Factory run #466 - Built 2026-11-27 - Status: published to a private repo
 > (see Deployment). Pure static site - open `index.html` and it works.
 
 ## Features
