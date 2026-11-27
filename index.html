@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandarban BD &#8212; Travel Guide &amp; Trip Planner</title>
+<meta name="description" content="Offline bilingual Bandarban travel guide: 12 places, 9 peaks, seasons, trip plans, packing checklist, cost estimator and quiz.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Bandarban BD</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+    <button id="lang-btn" type="button" class="lang-btn">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <button id="tab-explore" type="button" class="tab-btn active" data-i18n="tabExplore">Explore</button>
+    <button id="tab-peaks" type="button" class="tab-btn" data-i18n="tabPeaks">Peaks</button>
+    <button id="tab-plan" type="button" class="tab-btn" data-i18n="tabPlan">Plan Trip</button>
+    <button id="tab-cost" type="button" class="tab-btn" data-i18n="tabCost">Cost</button>
+    <button id="tab-quiz" type="button" class="tab-btn" data-i18n="tabQuiz">Quiz</button>
+    <button id="tab-data" type="button" class="tab-btn" data-i18n="tabData">My Data</button>
+  </nav>
+
+  <section id="panel-explore">
+    <h2 class="section-title" data-i18n="factsTitle">Bandarban at a glance</h2>
+    <div id="facts" class="facts"></div>
+    <div class="controls">
+      <input id="search-input" type="search" autocomplete="off">
+      <div id="chips" class="chips"></div>
+      <p id="results-count" class="count"></p>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p id="empty-state" class="empty" style="display:none"></p>
+  </section>
+
+  <section id="panel-peaks" style="display:none">
+    <h2 class="section-title" data-i18n="peaksTitle">Peaks &amp; high places</h2>
+    <p class="intro" data-i18n="peaksIntro"></p>
+    <div id="peak-chips" class="chips"></div>
+    <p id="peak-count" class="count"></p>
+    <div id="peak-cards" class="cards"></div>
+    <div class="quiz-box census-box">
+      <h2 data-i18n="heightsTitle">Tallest peaks, compared</h2>
+      <div id="heights"></div>
+      <p class="best" data-i18n="heightsNote"></p>
+    </div>
+  </section>
+
+  <section id="panel-plan" style="display:none">
+    <h2 class="section-title" data-i18n="planTitle">Choose your trip</h2>
+    <p class="intro" data-i18n="planIntro"></p>
+    <div id="trips" class="cards"></div>
+    <h2 class="section-title" data-i18n="seasonTitle">When to go &#8212; month by month</h2>
+    <p class="intro" data-i18n="seasonNote"></p>
+    <div id="seasons" class="seasons"></div>
+    <h2 class="section-title" data-i18n="packTitle">Packing checklist</h2>
+    <p class="intro" data-i18n="packIntro"></p>
+    <p id="pack-count" class="count"></p>
+    <div id="packing" class="packing"></div>
+  </section>
+
+  <section id="panel-cost" style="display:none">
+    <div class="data-box">
+      <h2 data-i18n="costTitle">Trip cost estimator</h2>
+      <p data-i18n="costIntro"></p>
+      <label for="cost-travellers" data-i18n="costTravellers">Travellers</label>
+      <input id="cost-travellers" type="number" min="1" max="20" value="2">
+      <label for="cost-days" data-i18n="costDays">Days in Bandarban</label>
+      <input id="cost-days" type="number" min="1" max="7" value="3">
+      <label for="cost-transport" data-i18n="costTransport">Transport per person, Dhaka/Chattogram &#8596; Bandarban, return (&#2547;)</label>
+      <input id="cost-transport" type="number" min="0" value="0">
+      <label for="cost-jeep" data-i18n="costJeep">Jeep / chander gari hire per day, whole group (&#2547;)</label>
+      <input id="cost-jeep" type="number" min="0" value="0">
+      <label for="cost-stay" data-i18n="costStay">Stay per person per night (&#2547;)</label>
+      <input id="cost-stay" type="number" min="0" value="0">
+      <label for="cost-food" data-i18n="costFood">Food per person per day (&#2547;)</label>
+      <input id="cost-food" type="number" min="0" value="500">
+      <button id="cost-calc-btn" type="button" class="btn" data-i18n="costCalc">Calculate</button>
+      <p id="cost-hint" class="msg"></p>
+      <div id="cost-result" class="cost-result" style="display:none">
+        <p id="cost-per" class="result-text"></p>
+        <p id="cost-total" class="result-text"></p>
+        <p class="best" data-i18n="costBreakdown"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-quiz" style="display:none">
+    <div id="quiz-start" class="quiz-box">
+      <h2 data-i18n="quizTitle">Bandarban quiz</h2>
+      <p data-i18n="quizIntro">10 questions about the hills, the peaks and the trip. Shuffled every time.</p>
+      <p id="quiz-best" class="best"></p>
+      <button id="quiz-start-btn" type="button" class="btn" data-i18n="quizStart">Start quiz</button>
+    </div>
+    <div id="quiz-play" class="quiz-box" style="display:none">
+      <p id="quiz-qnum" class="qnum"></p>
+      <div id="quiz-en" class="quiz-en"></div>
+      <p id="quiz-score" class="qscore"></p>
+      <div id="quiz-options" class="options"></div>
+      <p id="quiz-feedback" class="feedback"></p>
+      <button id="quiz-next" type="button" class="btn" style="display:none">Next</button>
+    </div>
+    <div id="quiz-result" class="quiz-box" style="display:none">
+      <h2 data-i18n="quizDone">Quiz complete!</h2>
+      <p id="quiz-result-text" class="result-text"></p>
+      <p id="quiz-newbest" class="newbest" style="display:none" data-i18n="quizNewBest">New best score!</p>
+      <p id="quiz-result-best" class="best"></p>
+      <button id="quiz-again-btn" type="button" class="btn" data-i18n="quizAgain">Play again</button>
+    </div>
+  </section>
+
+  <section id="panel-data" style="display:none">
+    <div class="data-box">
+      <h2 data-i18n="dataTitle">Your saved data</h2>
+      <p><span data-i18n="dataFavCount">Favorite places</span>: <strong id="data-fav-count">0</strong></p>
+      <p><span data-i18n="dataPackedCount">Packed items</span>: <strong id="data-packed-count">0 / 12</strong></p>
+      <p><span data-i18n="dataBest">Best quiz score</span>: <strong id="data-best">0 / 10</strong></p>
+      <hr>
+      <button id="export-btn" type="button" class="btn" data-i18n="exportBtn">Export my data (JSON)</button>
+      <p id="export-msg" class="msg"></p>
+      <textarea id="export-box" rows="4" readonly style="display:none"></textarea>
+      <hr>
+      <label for="import-text" data-i18n="importBtn">Import data</label>
+      <textarea id="import-text" rows="4"></textarea>
+      <button id="import-btn" type="button" class="btn" data-i18n="importBtn">Import data</button>
+      <p id="import-msg" class="msg"></p>
+      <hr>
+      <h3 data-i18n="eraseTitle">Erase everything</h3>
+      <p data-i18n="eraseHint">Type DELETE to erase favorites, packing and your best score.</p>
+      <input id="erase-input" type="text" autocomplete="off" placeholder="DELETE">
+      <button id="erase-btn" type="button" class="btn danger" data-i18n="eraseBtn">Erase all</button>
+      <p id="erase-msg" class="msg"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerNote">Guide facts verified 2026-11-27 (Wikivoyage, Bangladesh district profile, published travel guides). Peak heights vary by source and are flagged in the app. No live fares or prices &#8212; confirm transport, jeep hire, permits and the current permission status for Ruma/Thanchi with the district administration before travelling.</p>
+  <p data-i18n="footerOffline">Fully offline. No account, no network requests. Your favorites and checklist stay on this device.</p>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
